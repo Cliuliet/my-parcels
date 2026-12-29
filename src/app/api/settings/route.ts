@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireApiAuth } from "@/lib/auth";
 import { getSettings, saveSettings } from "@/lib/db";
 import type { AppSettings } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const denied = await requireApiAuth();
+  if (denied) return denied;
   try {
     const settings = getSettings();
     return NextResponse.json({ settings });
@@ -15,6 +18,8 @@ export async function GET() {
 }
 
 export async function PUT(request: NextRequest) {
+  const denied = await requireApiAuth();
+  if (denied) return denied;
   try {
     const body = (await request.json()) as Partial<AppSettings>;
     const settings = saveSettings(body);

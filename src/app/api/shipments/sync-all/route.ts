@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireApiAuth } from "@/lib/auth";
 import { getSettings, listShipments, saveTrackingResult } from "@/lib/db";
 import { queryCarrierTracking } from "@/lib/providers";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
+  const denied = await requireApiAuth();
+  if (denied) return denied;
   try {
     let onlyStale = false;
     try {

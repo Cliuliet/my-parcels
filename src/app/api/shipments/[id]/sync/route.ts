@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireApiAuth } from "@/lib/auth";
 import { getSettings, getShipmentById, saveTrackingResult } from "@/lib/db";
 import { queryCarrierTracking } from "@/lib/providers";
 
@@ -8,6 +9,8 @@ export async function POST(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const denied = await requireApiAuth();
+  if (denied) return denied;
   try {
     const { id } = await context.params;
     const numericId = Number(id);

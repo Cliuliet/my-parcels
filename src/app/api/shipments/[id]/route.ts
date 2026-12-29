@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireApiAuth } from "@/lib/auth";
 import { deleteShipment, getShipmentById, updateShipment } from "@/lib/db";
 import type { CarrierCode, ShipmentStatus } from "@/lib/types";
 
@@ -8,6 +9,8 @@ export async function GET(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const denied = await requireApiAuth();
+  if (denied) return denied;
   try {
     const { id } = await context.params;
     const numericId = Number(id);
@@ -31,6 +34,8 @@ export async function PATCH(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const denied = await requireApiAuth();
+  if (denied) return denied;
   try {
     const { id } = await context.params;
     const numericId = Number(id);
@@ -62,6 +67,8 @@ export async function DELETE(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const denied = await requireApiAuth();
+  if (denied) return denied;
   try {
     const { id } = await context.params;
     const numericId = Number(id);

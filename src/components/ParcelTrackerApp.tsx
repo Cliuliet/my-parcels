@@ -8,6 +8,7 @@ import {
   ClipboardPlus,
   Copy,
   Loader2,
+  LogOut,
   Package,
   RefreshCw,
   Search,
@@ -215,6 +216,15 @@ export default function ParcelTrackerApp() {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      window.location.href = "/login";
+    } catch {
+      showToast("退出登录失败");
+    }
+  };
+
   const tabs = [
     { key: "all", label: "全部", count: counts.all },
     { key: "pickup", label: "待取件", count: counts.pickup, highlight: true },
@@ -287,6 +297,16 @@ export default function ParcelTrackerApp() {
                 aria-label="设置"
               >
                 <Settings className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-xl border border-slate-200 bg-white p-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600"
+                title="退出登录"
+                aria-label="退出登录"
+              >
+                <LogOut className="h-4 w-4" />
               </button>
 
               <button

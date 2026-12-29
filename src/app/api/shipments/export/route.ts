@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireApiAuth } from "@/lib/auth";
 import { listShipments } from "@/lib/db";
 import { STATUS_META } from "@/lib/carriers";
 
@@ -10,6 +11,8 @@ function csvCell(value: string): string {
 }
 
 export async function GET() {
+  const denied = await requireApiAuth();
+  if (denied) return denied;
   try {
     const active = listShipments({ status: "all", archived: false }).shipments;
     const archived = listShipments({ archived: true }).shipments;
